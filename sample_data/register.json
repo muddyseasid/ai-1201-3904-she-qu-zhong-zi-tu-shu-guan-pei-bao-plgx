@@ -1,0 +1,247 @@
+{
+  "expected_epoch": 0,
+  "operator": "duty-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 1,
+      "title": "春播豆科育苗袋",
+      "body": "春播豆科育苗袋。本地土温达到播种条件才建议签领。",
+      "region": "central",
+      "group": "legume",
+      "roles": [],
+      "tags": [
+        "春播",
+        "菜园"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "菜园"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "clock": {
+          "observed_at": 11990,
+          "value": 0.9,
+          "slot_at": 12400
+        },
+        "components": [
+          {
+            "kind": "base",
+            "quantity": 2,
+            "window": [
+              11000,
+              14700
+            ]
+          },
+          {
+            "kind": "guide",
+            "quantity": 1,
+            "window": [
+              11700,
+              15400
+            ]
+          }
+        ],
+        "sampler_stock": 18,
+        "packed_day": 0,
+        "soil": [
+          {
+            "day": 0,
+            "min": 8,
+            "max": 21
+          },
+          {
+            "day": 1,
+            "min": 9,
+            "max": 22
+          },
+          {
+            "day": 2,
+            "min": 10,
+            "max": 23
+          },
+          {
+            "day": 3,
+            "min": 11,
+            "max": 24
+          },
+          {
+            "day": 4,
+            "min": 12,
+            "max": 25
+          },
+          {
+            "day": 5,
+            "min": 13,
+            "max": 26
+          },
+          {
+            "day": 6,
+            "min": 14,
+            "max": 27
+          }
+        ]
+      }
+    },
+    {
+      "key": "private",
+      "revision": 1,
+      "title": "春播十字花科育苗袋",
+      "body": "春播十字花科育苗袋。本地土温达到播种条件才建议签领。\n内部协调记录待复核。",
+      "region": "central",
+      "group": "legume",
+      "roles": [
+        "internal"
+      ],
+      "tags": [
+        "春播",
+        "菜园"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "菜园"
+      },
+      "starts": 11060,
+      "ends": 15200,
+      "attributes": {
+        "clock": {
+          "observed_at": 11190,
+          "value": 0.8200000000000001,
+          "slot_at": 14000
+        },
+        "components": [
+          {
+            "kind": "base",
+            "quantity": 3,
+            "window": [
+              11000,
+              14700
+            ]
+          },
+          {
+            "kind": "guide",
+            "quantity": 1,
+            "window": [
+              11700,
+              15400
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "backup",
+      "revision": 1,
+      "title": "春播茄科育苗袋",
+      "body": "春播茄科育苗袋。本地土温达到播种条件才建议签领。\n备选项应由当班人员确认，接受现场更改。",
+      "region": "central",
+      "group": "brassica",
+      "roles": [],
+      "tags": [
+        "春播",
+        "菜园"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "菜园"
+      },
+      "starts": 11120,
+      "ends": 15700,
+      "attributes": {
+        "clock": {
+          "observed_at": 10390,
+          "value": 0.74,
+          "slot_at": 15600
+        },
+        "components": [
+          {
+            "kind": "base",
+            "quantity": 4,
+            "window": [
+              11000,
+              14700
+            ]
+          },
+          {
+            "kind": "guide",
+            "quantity": 1,
+            "window": [
+              11700,
+              15400
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "unrelated",
+      "revision": 1,
+      "title": "秋播叶菜风干包",
+      "body": "秋播叶菜风干包。请携带当班签收记录。",
+      "region": "central",
+      "group": "leafy",
+      "roles": [],
+      "tags": [
+        "秋播叶菜风干包",
+        "菜园"
+      ],
+      "facets": {
+        "route": "transfer",
+        "class": "菜园"
+      },
+      "starts": 11180,
+      "ends": 16200,
+      "attributes": {
+        "clock": {
+          "observed_at": 9590,
+          "value": 0.66,
+          "slot_at": 17200
+        },
+        "components": [
+          {
+            "kind": "base",
+            "quantity": 5,
+            "window": [
+              11000,
+              14700
+            ]
+          },
+          {
+            "kind": "guide",
+            "quantity": 1,
+            "window": [
+              11700,
+              15400
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "aliases": {
+      "春茬": "春播"
+    },
+    "selection": {
+      "group_cap": 1,
+      "reserves": {
+        "brassica": 1
+      }
+    },
+    "guard": {
+      "required_components": {
+        "all": [
+          "base",
+          "guide"
+        ]
+      },
+      "prohibited": [
+        "recalled"
+      ]
+    },
+    "signal": {},
+    "operation": {}
+  }
+}

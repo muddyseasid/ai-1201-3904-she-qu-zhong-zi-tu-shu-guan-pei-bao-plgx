@@ -1,0 +1,88 @@
+{
+  "expected_epoch": 1,
+  "operator": "evening-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 2,
+      "title": "春播豆科育苗袋",
+      "body": "春播豆科育苗袋。本地土温达到播种条件才建议签领。",
+      "region": "central",
+      "group": "legume",
+      "roles": [],
+      "tags": [
+        "春播",
+        "菜园"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "菜园"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "clock": {
+          "observed_at": 14000,
+          "value": 0.99
+        },
+        "components": [
+          {
+            "kind": "recalled",
+            "quantity": 1
+          }
+        ],
+        "sampler_stock": 18,
+        "packed_day": 0,
+        "soil": [
+          {
+            "day": 0,
+            "min": 8,
+            "max": 21
+          },
+          {
+            "day": 1,
+            "min": 9,
+            "max": 22
+          },
+          {
+            "day": 2,
+            "min": 10,
+            "max": 23
+          },
+          {
+            "day": 3,
+            "min": 11,
+            "max": 24
+          },
+          {
+            "day": 4,
+            "min": 12,
+            "max": 25
+          },
+          {
+            "day": 5,
+            "min": 13,
+            "max": 26
+          },
+          {
+            "day": 6,
+            "min": 14,
+            "max": 27
+          }
+        ]
+      }
+    },
+    {
+      "key": "delayed-error",
+      "title": "春播豆科育苗袋",
+      "starts": 15001,
+      "ends": 15000
+    }
+  ],
+  "remove": [
+    {
+      "key": "unrelated",
+      "revision": 2
+    }
+  ]
+}

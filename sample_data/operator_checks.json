@@ -1,0 +1,10 @@
+{
+  "accept": {
+    "qty": "4"
+  },
+  "deny": {
+    "qty": "29"
+  },
+  "reason": "GARDEN_GROUP_SHARE_LIMIT",
+  "evidence": "degree_days"
+}
