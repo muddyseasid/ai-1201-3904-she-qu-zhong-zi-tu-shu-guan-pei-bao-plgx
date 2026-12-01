@@ -115,6 +115,11 @@ class Candidate:
     evidence: tuple = ()
     signal: float = 1.0
     source: str = 'catalog'
+    # Soil-monitoring readiness tier assigned by the field calendar:
+    # 0 = measured and heat target met, 1 = measured but incomplete/below target,
+    # 2 = no soil observation (missing measurement), 9 = not assessed.
+    # Lower tiers rank ahead so an unmeasured bag cannot jump over a verified lot.
+    rank_tier: int = 9
 
     @property
     def score(self):

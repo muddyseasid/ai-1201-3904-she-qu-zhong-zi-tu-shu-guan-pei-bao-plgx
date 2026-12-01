@@ -42,7 +42,8 @@ def marginal_detail(hit, preceding, at, rule):
     elapsed = hit.row['ends'] - at
     strongest = max((similarity(hit.row, previous.row) for previous in preceding), default=0)
     return {'ranking_position':len(preceding)+1, 'similarity_to_shown':round(strongest,7),
-            'remaining_seconds':max(0,elapsed), 'adjusted_rank_score':round(preferred(hit,preceding,at,rule),7)}
+            'remaining_seconds':max(0,elapsed), 'readiness_tier':hit.rank_tier,
+            'adjusted_rank_score':round(preferred(hit,preceding,at,rule),7)}
 
 
 def reserve_report(available, displayed, spending, rule):
@@ -88,7 +89,13 @@ def decide(snapshot, request, cohort, pool, limit, rule):
         if not allowed:
             break
         allowed = constrained_order(allowed,groups,rule,limit-len(kept))
-        chosen = min(allowed, key=lambda hit: (-preferred(hit, kept, request.at, rule), hit.key))
+        # Soil-readiness tier is the primary排位 key: a verified measured lot
+        # always precedes a missing-measurement lot inside the allowed set, so
+        # proximity-to-sowing urgency can never invert the risk ordering. The
+        # adjusted relevance score only breaks ties within the same tier.
+        chosen = min(allowed,
+                     key=lambda hit: (hit.rank_tier,
+                                      -preferred(hit, kept, request.at, rule), hit.key))
         trace = marginal_detail(chosen,kept,request.at,rule)
         history.append(render(chosen) | trace)
         kept.append(chosen)

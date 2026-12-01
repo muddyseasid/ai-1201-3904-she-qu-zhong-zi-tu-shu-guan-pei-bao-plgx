@@ -31,9 +31,17 @@ class Inquiry:
         for code in field:
             filtered[code] = field[code]+filtered.get(code,0)
         screen = choose_with_metrics(local,self.request,route,checked)
+        category_report = receipt.get('category') or {'blocked': False, 'unknown': []}
         certificate = dict(digest=self.release.digest,at=self.request.at,search=receipt,recalled=len(candidates),
                            route=route.lane,experiment=route.experiment,bucket=route.bucket,route_reason=route.reason)
-        return dict(screen,**certificate,filtered=filtered,signals=asdict(weights),observation_window=epoch_horizon(local,self.request.at))
+        decision = dict(screen,**certificate,category=category_report,filtered=filtered,
+                        signals=asdict(weights),observation_window=epoch_horizon(local,self.request.at))
+        if category_report.get('blocked'):
+            # 园艺/类目无法解析时不给泛结果：以 no_match 与显式原因收场，
+            # 旧篮由 RunKey 中的激活代际隔离，补录发版后自然重排。
+            decision['status'] = 'no_match'
+            decision['reason'] = 'CATEGORY_UNKNOWN'
+        return decision
 
 
 class Desk:

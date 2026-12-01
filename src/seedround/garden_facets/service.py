@@ -1,5 +1,5 @@
 from .contracts import SearchPolicy
-from .field_index import build, query
+from .field_index import build, query, search
 
 
 def compile_index(rows, rules, previous, changed):
@@ -15,8 +15,9 @@ def retrieve(snapshot, request):
 
 def inspect_query(snapshot, request):
     from .contracts import term_evidence
-    results = retrieve(snapshot, request)
-    return results, {'methods': term_evidence(results), 'catalog_generation': snapshot.version, **candidate_groups(results)}
+    results, resolution = search(snapshot.index, snapshot.rows, request)
+    return results, {'methods': term_evidence(results), 'catalog_generation': snapshot.version,
+                     'category': resolution, **candidate_groups(results)}
 
 
 def candidate_groups(results):

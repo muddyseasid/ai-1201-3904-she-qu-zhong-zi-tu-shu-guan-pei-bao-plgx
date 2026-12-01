@@ -2,7 +2,8 @@ from dataclasses import dataclass
 from statistics import median
 
 from ..model import ContractError, integer, mapping, number, sequence
-from .contracts import ItemAssessment
+from .contracts import (ItemAssessment, SOIL_MEASURED_PARTIAL, SOIL_UNVERIFIED,
+                        SOIL_VERIFIED)
 
 
 @dataclass(frozen=True)
@@ -118,10 +119,22 @@ def check(row, request, rule, route):
     if when-packed>rule.max_storage_days:
         return ItemAssessment.refuse('LOT_REQUIRES_FRESH_TEST')
     if 'soil' not in record:
-        return ItemAssessment(.95,{'sowing':'unverified_soil','packs_allowed':allowed,'inventory':issued})
+        # 缺测种袋仍可领，但只给保守系数与最低排位层，不得压过实测达标批次。
+        return ItemAssessment(.95,{'sowing':'unverified_soil','soil_tier':SOIL_UNVERIFIED,
+                                   'packs_allowed':allowed,'inventory':issued}, tier=SOIL_UNVERIFIED)
     reads = daily_temperatures(record['soil'],when,rule.days)
     threshold = number(record.get('degree_day_target',12),'degree-day target',1,500)
     budget, interpretation = thermal_budget(reads,rule.baseline,rule.baseline+2,rule.days)
+    coverage = len(reads)/rule.days
     if interpretation=='steady_soil' and budget<threshold:
         return ItemAssessment.refuse('INSUFFICIENT_SOIL_HEAT')
-    return ItemAssessment(.8+min(.35,budget/threshold*.25),{'sowing':interpretation,'degree_days':round(budget,2),'inventory':issued})
+    if interpretation == 'soil_observations_incomplete' or budget < threshold:
+        soil_tier = SOIL_MEASURED_PARTIAL
+        readiness = 'measured_partial'
+    else:
+        soil_tier = SOIL_VERIFIED
+        readiness = 'measured_pass'
+    return ItemAssessment(.8+min(.35,budget/threshold*.25),
+                          {'sowing':interpretation,'readiness':readiness,'soil_tier':soil_tier,
+                           'observation_coverage':round(coverage,4),'degree_days':round(budget,2),
+                           'inventory':issued}, tier=soil_tier)

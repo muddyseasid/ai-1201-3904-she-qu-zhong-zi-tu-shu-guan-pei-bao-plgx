@@ -26,5 +26,9 @@
 | TRAP-43 | 空查询无候选也有确定结果 | `src/seedround/garden_facets/service.py` | `tests/test_garden_facets.py::TestRetrieval::test_empty_request_distinct_from_dirty_row` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/seedround/sowing_proximity/service.py` | `tests/test_sowing_proximity.py::TestSignal::test_candidate_invariance_in_mixed_batch` `tests/test_garden_facets.py::TestRetrieval::test_facet_mask_isolates_scores` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/seedround/garden_facets/service.py` | `tests/test_garden_facets.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| SPRING-1 | 细路径类目得分必须高于泛上级命中 | `src/seedround/garden_facets/field_index.py` | `tests/test_spring_ranking.py::TestFinePathCategoryScore::test_fine_path_relevance_exceeds_broad_ancestor` |
+| SPRING-2 | 园艺类目未知时不得静默回落到泛结果 | `src/seedround/garden_facets/field_index.py` `src/seedround/flow.py` | `tests/test_spring_ranking.py::TestUnknownCategoryNoSilentBroadFallback` |
+| SPRING-3 | 临近开播的时效加成不得让缺测批次压过实测达标批次 | `src/seedround/growing_calendar/growing_calendar_rules.py` `src/seedround/variety_basket/mix.py` | `tests/test_spring_ranking.py::TestMeasuredBeforeMissing` |
+| SPRING-4 | 补录发版后旧篮失效，同 request_id 按当日观测重排 | `src/seedround/seed_editions/service.py` `src/seedround/loan_manifest/contracts.py` `src/seedround/flow.py` | `tests/test_spring_ranking.py::TestBackfillInvalidatesOldBasket` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。

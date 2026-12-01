@@ -20,6 +20,7 @@ class DisplayPolicy:
 def render(candidate):
     return {'key': candidate.key, 'title': candidate.row['title'], 'score': round(candidate.score, 7),
             'revision': candidate.row['revision'], 'group': candidate.row['group'],
+            'readiness_tier': candidate.rank_tier,
             'source': candidate.source, 'evidence': [item for item in candidate.evidence if item['type'] != 'passage']}
 
 

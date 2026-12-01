@@ -26,5 +26,6 @@ def assess(snapshot, request, entries, route):
                 raise ContractError('INVALID_DOMAIN_WEIGHT')
             details = ({'type':'operator_check',**verdict.details},) if verdict.details else ()
             accepted.append(replace(prior, signal=prior.signal*verdict.multiplier,
-                                    evidence=(*prior.evidence,*details)))
+                                    evidence=(*prior.evidence,*details),
+                                    rank_tier=verdict.tier))
     return accepted, dict(reasons)
